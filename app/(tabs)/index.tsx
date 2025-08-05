@@ -1,75 +1,172 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+import { router } from 'expo-router';
+import React from 'react';
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function HomeScreen() {
+  const handleServicePress = (serviceName: string) => {
+    const servicePath = serviceName.toLowerCase().replace(' ', '-');
+    (router as any).push(`/service/${servicePath}`);
+  };
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    <ScrollView style={styles.container}>
+      {/* Header */}
+      <View style={styles.header}>
+        <Image source={require('../../assets/images/logo-laundry.png')} style={styles.logo} />
+        <Text style={styles.greeting}>Selamat Datang, Panji Firmnsyah</Text>
+      </View>
+
+      {/* Layanan Kami */}
+      <View style={styles.servicesContainer}>
+        <Text style={styles.servicesTitle}>Layanan Kami</Text>
+        <View style={styles.services}>
+          <TouchableOpacity style={styles.service} onPress={() => handleServicePress('Kiloan')}>
+            <Image source={require('../../assets/images/kiloan.png')} style={styles.serviceIcon} />
+            <Text style={styles.serviceText}>Kiloan</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.service} onPress={() => handleServicePress('Satuan')}>
+            <Image source={require('../../assets/images/satuan.png')} style={styles.serviceIcon} />
+            <Text style={styles.serviceText}>Satuan</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.service} onPress={() => handleServicePress('VIP')}>
+            <Image source={require('../../assets/images/VIP.png')} style={styles.serviceIcon} />
+            <Text style={styles.serviceText}>VIP</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.service} onPress={() => handleServicePress('Karpet')}>
+            <Image source={require('../../assets/images/logo-laundry.png')} style={styles.serviceIcon} />
+            <Text style={styles.serviceText}>Karpet</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.service} onPress={() => handleServicePress('Setrika Saja')}>
+            <Image source={require('../../assets/images/setrika.png')} style={styles.serviceIcon} />
+            <Text style={styles.serviceText}>Setrika Saja</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.service} onPress={() => handleServicePress('Ekspres')}>
+            <Image source={require('../../assets/images/logo-laundry.png')} style={styles.serviceIcon} />
+            <Text style={styles.serviceText}>Ekspres</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      {/* Pesanan Aktif */}
+      <View style={styles.ordersContainer}>
+        <Text style={styles.ordersTitle}>Pesanan Aktif</Text>
+        <View style={styles.order}>
+          <Text style={styles.orderNumber}>Pesanan No. 0002142</Text>
+          <Text style={[styles.orderStatus, styles.statusCompleted]}>Sudah selesai</Text>
+        </View>
+        <View style={styles.order}>
+          <Text style={styles.orderNumber}>Pesanan No. 0002143</Text>
+          <Text style={[styles.orderStatus, styles.statusWashing]}>Masih dicuci</Text>
+        </View>
+        <View style={styles.order}>
+          <Text style={styles.orderNumber}>Pesanan No. 0002144</Text>
+          <Text style={[styles.orderStatus, styles.statusReady]}>Siap diantar</Text>
+        </View>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+    paddingTop: 60,
   },
-  stepContainer: {
-    gap: 8,
+  header: {
+    alignItems: 'center',
+    marginBottom: 30,
+    paddingHorizontal: 20,
+    paddingTop: 20,
+  },
+  logo: {
+    width: 80,
+    height: 80,
+    marginBottom: 10,
+  },
+  greeting: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  servicesContainer: {
+    marginBottom: 20,
+    paddingHorizontal: 20,
+  },
+  servicesTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 15,
+    color: '#000',
+  },
+  services: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+  },
+  service: {
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    padding: 15,
+    marginBottom: 10,
+    borderRadius: 12,
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+    width: '48%',
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
+  },
+  serviceIcon: {
+    width: 40,
+    height: 40,
     marginBottom: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  serviceText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#000',
+  },
+  ordersContainer: {
+    marginBottom: 20,
+    paddingHorizontal: 20,
+  },
+  ordersTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 15,
+    color: '#000',
+  },
+  order: {
+    backgroundColor: '#fff',
+    padding: 15,
+    marginBottom: 10,
+    borderRadius: 12,
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
+  },
+  orderNumber: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#000',
+    marginBottom: 5,
+  },
+  orderStatus: {
+    fontSize: 14,
+    fontWeight: '500',
+  },
+  statusCompleted: {
+    color: '#4CAF50',
+  },
+  statusWashing: {
+    color: '#FF9800',
+  },
+  statusReady: {
+    color: '#FFD700',
   },
 });
